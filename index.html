@@ -14,393 +14,438 @@
 <meta name="google-site-verification" content="VpaHhIdQF8zuMejK0qucNz8IkfUErinZdjdX_EiHZ_o" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
   :root {
-    --paper: #fafaf6;
-    --paper-raised: #ffffff;
-    --ink: #101012;
-    --ink-soft: #55534c;
-    --ink-faint: #94918a;
-    --rule: #d8d5cb;
-    --focus: #101012;
+    --bg: #f8f7f3;
+    --surface: #ffffff;
+    --surface-tint: #faf9f5;
+    --rail-bg: rgba(248, 247, 243, 0.92);
+    --ink: #121210;
+    --ink-2: #5b5952;
+    --ink-3: #96938a;
+    --line: rgba(18, 18, 16, 0.12);
+    --line-strong: rgba(18, 18, 16, 0.28);
   }
 
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --paper: #121210;
-      --paper-raised: #1a1a17;
-      --ink: #f2f0e8;
-      --ink-soft: #b5b1a5;
-      --ink-faint: #706d63;
-      --rule: #38362f;
-      --focus: #f2f0e8;
+      --bg: #111110;
+      --surface: #181816;
+      --surface-tint: #1d1d1a;
+      --rail-bg: rgba(17, 17, 16, 0.9);
+      --ink: #f3f1e9;
+      --ink-2: #b2aea2;
+      --ink-3: #767268;
+      --line: rgba(243, 241, 233, 0.12);
+      --line-strong: rgba(243, 241, 233, 0.3);
     }
   }
   :root[data-theme="dark"] {
-    --paper: #121210;
-    --paper-raised: #1a1a17;
-    --ink: #f2f0e8;
-    --ink-soft: #b5b1a5;
-    --ink-faint: #706d63;
-    --rule: #38362f;
-    --focus: #f2f0e8;
+    --bg: #111110;
+    --surface: #181816;
+    --surface-tint: #1d1d1a;
+    --rail-bg: rgba(17, 17, 16, 0.9);
+    --ink: #f3f1e9;
+    --ink-2: #b2aea2;
+    --ink-3: #767268;
+    --line: rgba(243, 241, 233, 0.12);
+    --line-strong: rgba(243, 241, 233, 0.3);
   }
 
   * { box-sizing: border-box; }
-
-  body {
+  html, body {
     margin: 0;
-    background: var(--paper);
+    height: 100%;
+    background: var(--bg);
     color: var(--ink);
-    font-family: "Source Serif 4", Georgia, serif;
-    font-size: 17px;
-    line-height: 1.65;
+    font-family: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
     -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+    transition: background 0.25s ease, color 0.25s ease;
   }
-
-  .masthead-font { font-family: "Big Shoulders Display", "Archivo Black", sans-serif; }
-  .mono { font-family: "Space Mono", ui-monospace, monospace; }
-
   a { color: inherit; text-decoration: none; }
 
-  .page {
-    max-width: 76rem;
-    margin: 0 auto;
-    padding: 0 1.8rem;
-  }
-
-  /* ---------------- running head ---------------- */
-  .runhead {
+  /* ---------------- Top Gallery Bar ---------------- */
+  .top-rail {
     position: fixed;
-    top: 0; bottom: 0;
-    left: 0.9rem;
-    z-index: 20;
+    top: 0; left: 0; right: 0;
+    height: 62px;
+    z-index: 40;
+    padding: 0 2.2rem;
     display: flex;
     align-items: center;
-    pointer-events: none;
-  }
-  .runhead span {
-    display: inline-block;
-    writing-mode: vertical-rl;
-    font-family: "Space Mono";
-    font-size: 0.72rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-  }
-
-  /* ---------------- cover ---------------- */
-  .cover {
-    position: relative;
-    padding: 6rem 0 4rem;
-    border-bottom: 3px solid var(--ink);
-  }
-  .cover .kicker {
-    font-family: "Space Mono";
-    font-size: 0.78rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-    display: flex;
     justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 0.6rem 1.5rem;
-    margin-bottom: 1.4rem;
+    gap: 1rem;
+    border-bottom: 1px solid var(--line);
+    background: var(--rail-bg);
+    backdrop-filter: blur(12px);
   }
-  .cover .visits { color: var(--ink-faint); }
-  .cover h1 {
-    font-family: "Big Shoulders Display";
-    font-weight: 900;
-    font-size: clamp(4rem, 15vw, 11rem);
-    line-height: 0.82;
-    margin: 0;
-    letter-spacing: -0.01em;
-    text-transform: uppercase;
+  .brand {
+    font-family: "Instrument Serif", Georgia, serif;
+    font-size: 1.8rem;
+    letter-spacing: 0.01em;
+    line-height: 1;
   }
-  .cover .dek {
-    margin-top: 2rem;
-    display: grid;
-    grid-template-columns: 1fr 22rem;
-    gap: 3rem;
-    align-items: end;
+  .rail-mid {
+    display: flex;
+    gap: 0.35rem;
   }
-  .cover .dek p {
-    font-size: 1.3rem;
-    font-style: italic;
-    color: var(--ink-soft);
-    margin: 0;
-    max-width: 34rem;
+  .rbtn {
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--ink-2);
+    font-family: "Space Mono", ui-monospace, monospace;
+    font-size: 0.72rem;
+    padding: 0.36rem 0.78rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
   }
-  .cover .issueinfo {
-    font-family: "Space Mono";
-    font-size: 0.78rem;
-    color: var(--ink-faint);
-    text-align: right;
-    line-height: 1.9;
+  .rbtn:hover { color: var(--ink); border-color: var(--line); }
+  .rbtn.active {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
   }
+  .rail-right {
+    font-family: "Space Mono", ui-monospace, monospace;
+    font-size: 0.72rem;
+    color: var(--ink-2);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .visits strong { color: var(--ink); font-weight: 700; }
+  .theme-btn {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-2);
+    font-family: "Space Mono", ui-monospace, monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
+    padding: 0.3rem 0.65rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .theme-btn:hover { color: var(--ink); border-color: var(--line-strong); }
 
-  @media (max-width: 760px) {
-    .cover .dek { grid-template-columns: 1fr; gap: 1.2rem; }
-    .cover .issueinfo { text-align: left; }
+  /* ---------------- Horizontal Exhibition Track ---------------- */
+  .gallery-track {
+    position: fixed;
+    top: 62px;
+    bottom: 48px;
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: stretch;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 2.2rem 3rem;
+    gap: 2.2rem;
+    scrollbar-width: none;
   }
+  .gallery-track::-webkit-scrollbar { display: none; }
 
-  /* ---------------- toc ---------------- */
-  .toc {
-    padding: 3.5rem 0;
-    border-bottom: 1px solid var(--rule);
+  /* Intro Poster Wall */
+  .intro-wall {
+    flex: 0 0 430px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1.5rem 2.4rem 1.5rem 0;
+    border-right: 1px solid var(--line);
   }
-  .toc .label {
-    font-family: "Space Mono";
-    font-size: 0.75rem;
+  .intro-tag {
+    font-family: "Space Mono", ui-monospace, monospace;
+    font-size: 0.72rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--ink-faint);
-    margin-bottom: 1.6rem;
+    color: var(--ink-3);
   }
-  .toc ol {
-    list-style: none;
-    margin: 0; padding: 0;
-  }
-  .toc li {
-    display: flex;
-    align-items: baseline;
-    gap: 0.8rem;
-    padding: 0.9rem 0;
-    border-top: 1px solid var(--rule);
-  }
-  .toc li:first-child { border-top: none; }
-  .toc a { display: flex; align-items: baseline; gap: 0.8rem; width: 100%; }
-  .toc .tnum {
-    font-family: "Space Mono";
-    font-size: 0.85rem;
-    color: var(--toc-spot);
-    flex-shrink: 0;
-    width: 2.4rem;
-  }
-  .toc .ttitle {
-    font-family: "Big Shoulders Display";
-    font-weight: 700;
-    font-size: 1.3rem;
-    text-transform: uppercase;
-    white-space: nowrap;
-  }
-  .toc .tleader {
-    flex: 1;
-    border-bottom: 1px dotted var(--ink-faint);
-    transform: translateY(-0.35rem);
-  }
-  .toc .tpage { font-family: "Space Mono"; font-size: 0.85rem; color: var(--ink-soft); }
-  .toc li:hover .ttitle { color: var(--toc-spot); }
-
-  /* ---------------- spreads ---------------- */
-  .spread {
-    position: relative;
-    padding: 5rem 0;
-    border-bottom: 1px solid var(--rule);
-    overflow: hidden;
-  }
-  .spread .folio-bg {
-    position: absolute;
-    top: 1rem;
-    font-family: "Big Shoulders Display";
-    font-weight: 900;
-    font-size: 16rem;
-    line-height: 1;
-    color: var(--spot);
-    opacity: 0.07;
-    z-index: 0;
-    user-select: none;
-  }
-  .spread .folio-bg.right { right: -1rem; }
-  .spread .folio-bg.left { left: -1rem; }
-
-  .grid12 {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    grid-template-columns: repeat(12, 1fr);
-    gap: 1.6rem;
-  }
-
-  .frame {
-    position: relative;
+  .intro-wall h1 {
     margin: 0;
-    align-self: start;
-    border: 1px solid var(--rule);
-    background: var(--paper-raised);
-    padding: 1.6rem;
+    font-family: "Instrument Serif", "Pretendard Variable", serif;
+    font-weight: 400;
+    font-size: clamp(3rem, 5vw, 4.7rem);
+    line-height: 0.98;
+    letter-spacing: -0.02em;
   }
-  .frame .plate {
-    position: relative;
-    aspect-ratio: 1;
+  .intro-wall h1 i { color: var(--ink-2); }
+  .intro-wall p {
+    margin: 0;
+    color: var(--ink-2);
+    font-size: 0.95rem;
+    line-height: 1.72;
+  }
+  .intro-foot {
     display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+  .scroll-cue {
+    display: inline-flex;
     align-items: center;
-    justify-content: center;
-    background: color-mix(in srgb, var(--spot) 10%, var(--paper));
-  }
-  .frame .plate img {
-    width: 62%;
-    height: auto;
-    aspect-ratio: 1;
-    object-fit: cover;
-    border-radius: 18%;
-    box-shadow: 0 1.4rem 2.6rem -1.2rem color-mix(in srgb, var(--spot) 60%, transparent);
-  }
-  .frame .caption {
-    margin-top: 1rem;
-    font-family: "Space Mono";
-    font-size: 0.72rem;
-    color: var(--ink-faint);
-    display: flex;
-    justify-content: space-between;
-  }
-
-  .article .kicker {
-    font-family: "Space Mono";
-    font-size: 0.75rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--spot);
-    display: block;
-    margin-bottom: 0.9rem;
-  }
-  .article h2 {
-    font-family: "Big Shoulders Display";
-    font-weight: 900;
-    text-transform: uppercase;
-    font-size: clamp(2.2rem, 4.4vw, 3.4rem);
-    line-height: 0.95;
-    margin: 0 0 0.3rem;
-  }
-  .article .deck {
-    font-style: italic;
-    font-size: 1.15rem;
-    color: var(--ink-soft);
-    margin: 0 0 1.6rem;
-    max-width: 30rem;
-  }
-  .article p.body { max-width: 34rem; margin: 0 0 1.2rem; }
-  .article p.body:first-of-type::first-letter {
-    font-family: "Big Shoulders Display";
-    font-weight: 900;
-    font-size: 3.6rem;
-    line-height: 0.8;
-    float: left;
-    padding: 0.05em 0.12em 0 0;
-    color: var(--spot);
-  }
-
-  .factbox {
-    border-top: 2px solid var(--ink);
-    padding-top: 1rem;
-    margin-top: 1.8rem;
-    max-width: 28rem;
-  }
-  .factbox dt {
-    font-family: "Space Mono";
-    font-size: 0.68rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-    margin: 0;
-  }
-  .factbox dd {
-    font-family: "Space Mono";
-    font-size: 0.85rem;
-    margin: 0.1rem 0 0.8rem;
+    gap: 0.7rem;
+    font-family: "Space Mono", ui-monospace, monospace;
+    font-size: 0.74rem;
     color: var(--ink);
   }
-  .factbox dl { display: flex; flex-wrap: wrap; gap: 0 1.8rem; margin: 0; }
+  .scroll-cue .arrow {
+    display: inline-grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid var(--ink);
+  }
+  .mobile-visits {
+    display: none;
+    font-family: "Space Mono", ui-monospace, monospace;
+    font-size: 0.74rem;
+    color: var(--ink-3);
+  }
 
-  .readlink {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 0.5em;
-    margin-top: 1.6rem;
-    font-family: "Space Mono";
-    font-size: 0.82rem;
-    letter-spacing: 0.04em;
+  /* Exhibition Poster Cards */
+  .poster {
+    flex: 0 0 368px;
+    border-radius: 18px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    position: relative;
+    transition: transform 0.35s cubic-bezier(.2,.8,.2,1), box-shadow 0.35s ease, border-color 0.35s ease;
+  }
+  .poster.hidden { display: none; }
+  .poster:hover {
+    transform: translateY(-6px);
+    border-color: color-mix(in srgb, var(--spot) 45%, var(--line));
+    box-shadow: 0 28px 54px -26px color-mix(in srgb, var(--spot) 55%, rgba(0, 0, 0, 0.3));
+  }
+
+  .poster-art {
+    flex: 1;
+    min-height: 220px;
+    position: relative;
+    background:
+      radial-gradient(280px circle at 50% 44%, color-mix(in srgb, var(--spot) 28%, transparent), transparent 72%),
+      color-mix(in srgb, var(--spot) 9%, var(--surface-tint));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .poster-num {
+    position: absolute;
+    top: 1rem;
+    left: 1.2rem;
+    font-family: "Space Mono", ui-monospace, monospace;
+    font-size: 0.72rem;
+    color: var(--spot);
+    font-weight: 700;
+  }
+  .poster-cat {
+    position: absolute;
+    top: 1rem;
+    right: 1.2rem;
+    font-family: "Space Mono", ui-monospace, monospace;
+    font-size: 0.68rem;
+    color: var(--ink-2);
     text-transform: uppercase;
-    border-bottom: 2px solid var(--spot);
-    padding-bottom: 0.2rem;
-    transition: letter-spacing 0.25s ease, padding-right 0.25s ease;
   }
-  .readlink:hover { letter-spacing: 0.08em; }
-
-  /* alternating spans for asymmetric rhythm */
-  #f01 .frame { grid-column: 1 / 6; }
-  #f01 .article { grid-column: 7 / 13; }
-  #f02 .article { grid-column: 1 / 7; }
-  #f02 .frame { grid-column: 8 / 13; }
-  #f03 .frame { grid-column: 1 / 6; }
-  #f03 .article { grid-column: 7 / 13; }
-  #f04 .article { grid-column: 1 / 7; }
-  #f04 .frame { grid-column: 8 / 13; }
-  #f05 .frame { grid-column: 1 / 6; }
-  #f05 .article { grid-column: 7 / 13; }
-  #f06 .article { grid-column: 1 / 7; }
-  #f06 .frame { grid-column: 8 / 13; }
-  #f07 .frame { grid-column: 1 / 6; }
-  #f07 .article { grid-column: 7 / 13; }
-  #f08 .article { grid-column: 1 / 7; grid-row: 1; }
-  #f08 .frame { grid-column: 8 / 13; grid-row: 1; }
-  #f09 .frame { grid-column: 1 / 6; }
-  #f09 .article { grid-column: 7 / 13; }
-  #f10 .article { grid-column: 1 / 7; }
-  #f10 .frame { grid-column: 8 / 13; }
-
-  @media (max-width: 760px) {
-    .grid12 { display: block; }
-    .spread .frame, .spread .article { grid-column: auto !important; }
-    .frame { margin-bottom: 2rem; max-width: 22rem; }
-    .spread .folio-bg { font-size: 7rem; }
+  .poster-art img {
+    width: 116px;
+    height: 116px;
+    border-radius: 26px;
+    object-fit: cover;
+    box-shadow: 0 22px 42px -12px color-mix(in srgb, var(--spot) 75%, rgba(0, 0, 0, 0.48));
+    transition: transform 0.4s cubic-bezier(.2,.8,.2,1);
+  }
+  .poster:hover .poster-art img {
+    transform: scale(1.07) rotate(-2deg);
   }
 
-  /* ---------------- reveal on scroll ---------------- */
-  .spread .grid12 > * {
-    opacity: 0;
-    transform: translateY(1.2rem);
-    transition: opacity 0.6s ease, transform 0.6s cubic-bezier(.2,.8,.2,1);
+  .poster-info {
+    padding: 1.45rem 1.55rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
   }
-  .spread.in-view .grid12 > * { opacity: 1; transform: translateY(0); }
-  .spread.in-view .article p.body { transition-delay: 0.1s; }
-  @media (prefers-reduced-motion: reduce) {
-    .spread .grid12 > * { opacity: 1; transform: none; transition: none; }
+  .poster-info h2 {
+    margin: 0;
+    font-size: 1.42rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
   }
-
-  /* ---------------- colophon ---------------- */
-  .colophon {
-    padding: 4rem 0 6rem;
+  .poster-deck {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .poster-desc {
+    margin: 0;
+    font-size: 0.83rem;
+    color: var(--ink-2);
+    line-height: 1.62;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .poster-cta {
+    margin-top: 0.55rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--line);
     display: flex;
     justify-content: space-between;
-    align-items: flex-end;
-    flex-wrap: wrap;
-    gap: 1.5rem;
+    align-items: center;
+    font-family: "Space Mono", ui-monospace, monospace;
+    font-size: 0.72rem;
+    color: var(--ink-2);
   }
-  .colophon .masthead-font {
-    font-weight: 900;
-    font-size: 1.6rem;
-    text-transform: uppercase;
+  .poster-cta strong {
+    color: var(--ink);
+    font-weight: 700;
+    transition: transform 0.2s ease;
   }
-  .colophon .meta {
-    font-family: "Space Mono";
-    font-size: 0.78rem;
-    color: var(--ink-soft);
-    text-align: right;
-    line-height: 1.8;
+  .poster:hover .poster-cta strong {
+    color: var(--spot);
+    transform: translateX(3px);
   }
-  .colophon .meta a:hover { color: var(--ink); text-decoration: underline; }
 
-  .totop {
-    position: fixed; right: 1.6rem; bottom: 1.6rem; z-index: 30;
-    display: inline-block; padding: 0.55rem 0.8rem;
-    border: 1px solid var(--rule); background: var(--paper-raised);
-    font-family: "Space Mono", monospace; font-size: 0.72rem; letter-spacing: 0.1em;
-    text-transform: uppercase; color: var(--ink-soft);
+  /* Outro / Colophon Wall */
+  .outro-wall {
+    flex: 0 0 340px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1.5rem 0 1.5rem 2.2rem;
+    border-left: 1px solid var(--line);
   }
-  .totop:hover { color: var(--ink); border-color: var(--ink); }
-  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  .outro-wall h2 {
+    margin: 0.6rem 0 0.9rem;
+    font-family: "Instrument Serif", Georgia, serif;
+    font-size: 2.5rem;
+    font-weight: 400;
+    line-height: 1.05;
+  }
+  .outro-wall p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--ink-2);
+    line-height: 1.7;
+  }
+  .outro-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    font-family: "Space Mono", ui-monospace, monospace;
+    font-size: 0.8rem;
+  }
+  .outro-links a {
+    width: fit-content;
+    border-bottom: 1px solid var(--line-strong);
+    padding-bottom: 2px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .outro-links a:hover { border-color: var(--ink); }
+  .outro-copy {
+    font-family: "Space Mono", ui-monospace, monospace;
+    font-size: 0.72rem;
+    color: var(--ink-3);
+  }
+
+  /* ---------------- Bottom Progress Rail ---------------- */
+  .bottom-rail {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    height: 48px;
+    padding: 0 2.2rem;
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    border-top: 1px solid var(--line);
+    background: var(--bg);
+    font-family: "Space Mono", ui-monospace, monospace;
+    font-size: 0.72rem;
+    color: var(--ink-2);
+    z-index: 35;
+  }
+  .progress-bar {
+    flex: 1;
+    height: 2px;
+    background: var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+  .progress-fill {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 12%;
+    background: var(--ink);
+    transition: width 0.1s linear;
+  }
+  .nav-arrows { display: flex; gap: 0.35rem; }
+  .nav-arrows button {
+    width: 30px; height: 26px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.2s;
+  }
+  .nav-arrows button:hover { border-color: var(--ink); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+
+  @media (max-width: 760px) {
+    html, body { overflow: auto; height: auto; }
+    .top-rail { padding: 0 1.1rem; height: 56px; }
+    .brand { font-size: 1.45rem; }
+    .rbtn { font-size: 0.68rem; padding: 0.3rem 0.55rem; }
+    .rail-right .visits { display: none; }
+    .gallery-track {
+      position: static;
+      flex-direction: column;
+      overflow: visible;
+      padding: 4.8rem 1.15rem 3.5rem;
+      gap: 1.4rem;
+    }
+    .intro-wall {
+      flex: none;
+      width: 100%;
+      padding: 1rem 0 1.6rem;
+      border-right: none;
+      border-bottom: 1px solid var(--line);
+      gap: 1.1rem;
+    }
+    .scroll-cue { display: none; }
+    .mobile-visits { display: block; }
+    .poster { flex: none; width: 100%; }
+    .poster-desc { -webkit-line-clamp: unset; }
+    .outro-wall {
+      flex: none;
+      width: 100%;
+      padding: 1.8rem 0 0.5rem;
+      border-left: none;
+      border-top: 1px solid var(--line);
+      gap: 1.4rem;
+    }
+    .bottom-rail { display: none; }
+  }
 </style>
 <script type="application/ld+json">
 {
@@ -424,289 +469,288 @@
 </head>
 <body id="top">
 
-<a class="totop" href="#top">↑ Top</a>
-
-<div class="runhead"><span>KAKIMIND — SOLO ANDROID STUDIO — ISSUE № 01</span></div>
-
-<div class="page">
-  <section class="cover">
-    <span class="kicker">Issue № 01 — 2026 — Printed on the Web<span class="visits">오늘 <span id="v-today">—</span> · 이번 달 <span id="v-month">—</span> · 전체 <span id="v-total">—</span></span></span>
-    <h1>KAKIMIND</h1>
-    <div class="dek">
-      <p>본업 끝나고 틈틈이, 주말엔 조금 더. 혼자서 기획부터 디자인, 개발까지 다 해보며 안드로이드 앱과 게임을 만드는 한 사람의 작업실 이야기.</p>
-      <div class="issueinfo">
-        VOL. 1, NO. 1<br>
-        10 FEATURES INSIDE<br>
-        ON SALE EVERY RELEASE
-      </div>
-    </div>
-  </section>
-
-  <nav class="toc" aria-label="목차">
-    <div class="label">In This Issue</div>
-    <ol>
-      <li style="--toc-spot:#a855c9"><a href="#f01"><span class="tnum">01</span><span class="ttitle">PomPom Ville</span><span class="tleader"></span><span class="tpage">p. 06</span></a></li>
-      <li style="--toc-spot:#c1694f"><a href="#f02"><span class="tnum">02</span><span class="ttitle">어디뒀지?</span><span class="tleader"></span><span class="tpage">p. 10</span></a></li>
-      <li style="--toc-spot:#ff7a3d"><a href="#f03"><span class="tnum">03</span><span class="ttitle">불씨</span><span class="tleader"></span><span class="tpage">p. 14</span></a></li>
-      <li style="--toc-spot:#2e7d9a"><a href="#f04"><span class="tnum">04</span><span class="ttitle">동행</span><span class="tleader"></span><span class="tpage">p. 18</span></a></li>
-      <li style="--toc-spot:#d9ac52"><a href="#f05"><span class="tnum">05</span><span class="ttitle">Dear Star, My Wish</span><span class="tleader"></span><span class="tpage">p. 22</span></a></li>
-      <li style="--toc-spot:#e8502f"><a href="#f06"><span class="tnum">06</span><span class="ttitle">Orbit Hop</span><span class="tleader"></span><span class="tpage">p. 26</span></a></li>
-      <li style="--toc-spot:#9b6bff"><a href="#f07"><span class="tnum">07</span><span class="ttitle">Top of Gravity</span><span class="tleader"></span><span class="tpage">p. 30</span></a></li>
-      <li style="--toc-spot:#2f7cf6"><a href="#f08"><span class="tnum">08</span><span class="ttitle">Bubble Rumble</span><span class="tleader"></span><span class="tpage">p. 34</span></a></li>
-      <li style="--toc-spot:#2a7d5f"><a href="#f09"><span class="tnum">09</span><span class="ttitle">연화사</span><span class="tleader"></span><span class="tpage">p. 38</span></a></li>
-      <li style="--toc-spot:#8a2846"><a href="#f10"><span class="tnum">10</span><span class="ttitle">LUNARCANA</span><span class="tleader"></span><span class="tpage">p. 42</span></a></li>
-    </ol>
+<header class="top-rail">
+  <a class="brand" href="#top" id="brandHome">Kakimind</a>
+  <nav class="rail-mid" aria-label="카테고리 필터">
+    <button class="rbtn active" data-filter="all" type="button">ALL (10)</button>
+    <button class="rbtn" data-filter="app" type="button">APPS (06)</button>
+    <button class="rbtn" data-filter="game" type="button">GAMES (04)</button>
   </nav>
+  <div class="rail-right">
+    <span class="visits">오늘 <strong id="v-today">—</strong> · 이번 달 <strong id="v-month">—</strong> · 전체 <strong id="v-total">—</strong></span>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="테마 전환">THEME</button>
+  </div>
+</header>
 
-  <section class="spread" id="f01" style="--spot:#a855c9">
-    <span class="folio-bg right">01</span>
-    <div class="grid12">
-      <figure class="frame">
-        <div class="plate"><img src="assets/pompomville.png" width="192" height="192" alt="PomPom Ville 아이콘" loading="lazy"></div>
-        <div class="caption"><span>FIG. 01</span><span>PomPom Ville / 아이콘</span></div>
-      </figure>
-      <article class="article">
-        <span class="kicker">게임 · 출시됨 — 퍼즐 게임</span>
-        <h2>PomPom Ville</h2>
-        <p class="deck">동화 같은 마을을 여행하는 버블 팝 매치 퍼즐 게임.</p>
-        <p class="body">100개 챕터, 1000개 스테이지로 이어지는 마을 여행. 복잡한 규칙 없이, 그냥 톡톡 터뜨리는 재미에 집중했다.</p>
-        <dl class="factbox">
-          <div><dt>Platform</dt><dd>Android</dd></div>
-          <div><dt>Status</dt><dd>Released</dd></div>
-          <div><dt>Genre</dt><dd>Match Puzzle</dd></div>
-        </dl>
-        <a class="readlink" href="https://kakimind.github.io/pompomville/">계속 읽기 →</a>
-      </article>
+<main class="gallery-track" id="track">
+  <section class="intro-wall">
+    <span class="intro-tag">EXHIBITION № 01 — SEOUL</span>
+    <h1>Ten Android<br>works made<br><i>by one hand.</i></h1>
+    <div class="intro-foot">
+      <p>본업 끝나고 틈틈이, 주말엔 조금 더. 혼자서 기획부터 디자인, 개발까지 다 해보며 만든 안드로이드 앱 6종과 게임 4종을 전시회처럼 가로로 천천히 둘러보세요.</p>
+      <div class="scroll-cue">
+        <span>SCROLL WHEEL TO WALK</span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </div>
+      <div class="mobile-visits">오늘 <span id="vm-today">—</span> · 이번 달 <span id="vm-month">—</span> · 전체 <span id="vm-total">—</span></div>
     </div>
   </section>
 
-  <section class="spread" id="f02" style="--spot:#c1694f">
-    <span class="folio-bg left">02</span>
-    <div class="grid12">
-      <article class="article">
-        <span class="kicker">앱 · 출시됨 — 정리 도구</span>
-        <h2>어디뒀지?</h2>
-        <p class="deck">찾는 시간보다 정리하는 시간이 짧게.</p>
-        <p class="body">박스에 번호를 붙이고, 사진과 이름으로 물건을 찾는다. 이사와 창고 정리를 숱하게 겪고 나서 만든 가장 사적인 도구.</p>
-        <dl class="factbox">
-          <div><dt>Platform</dt><dd>Android / Web</dd></div>
-          <div><dt>Status</dt><dd>Released</dd></div>
-          <div><dt>Genre</dt><dd>Organizer</dd></div>
-        </dl>
-        <a class="readlink" href="https://kakimind.github.io/box-find-web/">계속 읽기 →</a>
-      </article>
-      <figure class="frame">
-        <div class="plate"><img src="assets/boxfind.png" width="1024" height="1024" alt="어디뒀지? 아이콘" loading="lazy"></div>
-        <div class="caption"><span>FIG. 02</span><span>어디뒀지? / 아이콘</span></div>
-      </figure>
+  <a class="poster" id="f10" data-cat="app" style="--spot:#8a2846" href="https://kakimind.github.io/lunarcana/">
+    <div class="poster-art">
+      <span class="poster-num">№ 10</span>
+      <span class="poster-cat">앱 · 타로 · 대화</span>
+      <img src="assets/lunarcana.png" width="512" height="512" alt="LUNARCANA 아이콘" loading="lazy">
     </div>
-  </section>
+    <div class="poster-info">
+      <h2>LUNARCANA</h2>
+      <p class="poster-deck">정답 대신, 이미 알고 있는 것을 비춰준다.</p>
+      <p class="poster-desc">한복과 단청, 우리 산수의 빛깔로 메이저 22장과 마이너 56장을 새로 그린 78장 타로 덱. 1장·3장·켈틱크로스 10장까지 한 장씩 대화하듯 읽어주는 18개 언어 AI 타로 앱.</p>
+      <div class="poster-cta"><span>Android · Released</span><strong>계속 읽기 →</strong></div>
+    </div>
+  </a>
 
-  <section class="spread" id="f03" style="--spot:#ff7a3d">
-    <span class="folio-bg right">03</span>
-    <div class="grid12">
-      <figure class="frame">
-        <div class="plate"><img src="assets/bulssi.png" width="1024" height="1024" alt="불씨 아이콘" loading="lazy"></div>
-        <div class="caption"><span>FIG. 03</span><span>불씨 / 아이콘</span></div>
-      </figure>
-      <article class="article">
-        <span class="kicker">앱 · 출시됨 — 습관 트래커</span>
-        <h2>불씨</h2>
-        <p class="deck">계정도, 서버도 없이, 기록은 내 손안에만.</p>
-        <p class="body">습관을 유지하는 건 알림이 아니라 꾸준함이라고 믿는다. 기기 밖으로 데이터가 한 바이트도 나가지 않는 조용한 트래커.</p>
-        <dl class="factbox">
-          <div><dt>Platform</dt><dd>Android</dd></div>
-          <div><dt>Status</dt><dd>Released</dd></div>
-          <div><dt>Genre</dt><dd>Habit Tracker</dd></div>
-        </dl>
-        <a class="readlink" href="https://kakimind.github.io/bulssi-homepage/">계속 읽기 →</a>
-      </article>
+  <a class="poster" id="f09" data-cat="app" style="--spot:#2a7d5f" href="https://kakimind.github.io/yeonhwasa/">
+    <div class="poster-art">
+      <span class="poster-num">№ 09</span>
+      <span class="poster-cat">앱 · 명상 · 참선</span>
+      <img src="assets/yeonhwasa.png" width="512" height="512" alt="연화사 아이콘" loading="lazy">
     </div>
-  </section>
+    <div class="poster-info">
+      <h2>연화사</h2>
+      <p class="poster-deck">문턱 없는 법당. 들어가면 늘 열려 있습니다.</p>
+      <p class="poster-desc">3D로 지은 정적당·백련당·새벽당에서 삼배·108배와 3·5·10분 명상을 함께. 향을 피우고 소원 연등을 달며, 한국 시각과 계절에 따라 법당의 빛이 바뀝니다.</p>
+      <div class="poster-cta"><span>Android · Released</span><strong>계속 읽기 →</strong></div>
+    </div>
+  </a>
 
-  <section class="spread" id="f04" style="--spot:#2e7d9a">
-    <span class="folio-bg left">04</span>
-    <div class="grid12">
-      <article class="article">
-        <span class="kicker">앱 · 출시됨 — 캘린더</span>
-        <h2>동행</h2>
-        <p class="deck">서로 다른 근무표도, QR 하나면 맞춰볼 수 있게.</p>
-        <p class="body">교대 근무자 커플, 친구가 서로의 스케줄을 맞춰보는 일은 늘 번거로웠다. QR 한 번으로 두 캘린더가 겹쳐 보인다.</p>
-        <dl class="factbox">
-          <div><dt>Platform</dt><dd>Android</dd></div>
-          <div><dt>Status</dt><dd>Released</dd></div>
-          <div><dt>Genre</dt><dd>Calendar</dd></div>
-        </dl>
-        <a class="readlink" href="https://kakimind.github.io/shift-calendar/">계속 읽기 →</a>
-      </article>
-      <figure class="frame">
-        <div class="plate"><img src="assets/shiftcalendar.png" width="192" height="192" alt="동행 아이콘" loading="lazy"></div>
-        <div class="caption"><span>FIG. 04</span><span>동행 / 아이콘</span></div>
-      </figure>
+  <a class="poster" id="f08" data-cat="game" style="--spot:#2f7cf6" href="https://kakimind.github.io/bubble-rumble-site/">
+    <div class="poster-art">
+      <span class="poster-num">№ 08</span>
+      <span class="poster-cat">게임 · 파티 아케이드</span>
+      <img src="assets/bubblerumble.png" width="512" height="512" alt="Bubble Rumble 캐릭터 아트" loading="lazy">
     </div>
-  </section>
+    <div class="poster-info">
+      <h2>Bubble Rumble</h2>
+      <p class="poster-deck">놓고, 피하고, 마지막까지 남는 쪽.</p>
+      <p class="poster-desc">고유 스킬 버디 8종, 스킨 72종, 맵 4종. 자기장이 좁혀 오는 배틀로얄 4인과 클래식 2vs2를 중계 서버 없이 P2P로 겨루는 버블 격자 파티 아케이드.</p>
+      <div class="poster-cta"><span>Android · Released</span><strong>계속 읽기 →</strong></div>
+    </div>
+  </a>
 
-  <section class="spread" id="f05" style="--spot:#d9ac52">
-    <span class="folio-bg right">05</span>
-    <div class="grid12">
-      <figure class="frame">
-        <div class="plate"><img src="assets/dearstar.png" width="1024" height="1024" alt="Dear Star, My Wish 아이콘" loading="lazy"></div>
-        <div class="caption"><span>FIG. 05</span><span>Dear Star, My Wish / 아이콘</span></div>
-      </figure>
-      <article class="article">
-        <span class="kicker">앱 · 출시됨 — 저널링</span>
-        <h2>Dear Star,<br>My Wish</h2>
-        <p class="deck">하루 한 줄, 별 하나가 늘어나는 조용한 습관.</p>
-        <p class="body">밤하늘을 배경으로 짧은 일기를 쓴다. 최근 며칠의 기록은 작은 별이 되어 하늘에 남는다. 꾸미지 않은 하루도 쌓이면 풍경이 된다.</p>
-        <dl class="factbox">
-          <div><dt>Platform</dt><dd>Android</dd></div>
-          <div><dt>Status</dt><dd>Released</dd></div>
-          <div><dt>Genre</dt><dd>Journaling</dd></div>
-        </dl>
-        <a class="readlink" href="https://kakimind.github.io/dear-star-my-wish/">계속 읽기 →</a>
-      </article>
+  <a class="poster" id="f07" data-cat="game" style="--spot:#9b6bff" href="https://kakimind.github.io/tower-of-gravity/">
+    <div class="poster-art">
+      <span class="poster-num">№ 07</span>
+      <span class="poster-cat">게임 · 매치3 퍼즐</span>
+      <img src="assets/topofgravity.png" width="512" height="512" alt="Top of Gravity 아이콘" loading="lazy">
     </div>
-  </section>
+    <div class="poster-info">
+      <h2>Top of Gravity</h2>
+      <p class="poster-deck">중력이 등을 돌리는 탑.</p>
+      <p class="poster-desc">몇 수마다 중력이 뒤집히고 판 전체가 쏟아지는 매치3 퍼즐. 1000개 스테이지와 100개 층, 다섯 안내자, 22개 언어. 한국어 스토어명 '중력의 탑'.</p>
+      <div class="poster-cta"><span>Android · Released</span><strong>계속 읽기 →</strong></div>
+    </div>
+  </a>
 
-  <section class="spread" id="f06" style="--spot:#e8502f">
-    <span class="folio-bg left">06</span>
-    <div class="grid12">
-      <article class="article">
-        <span class="kicker">게임 · 출시됨 — 궤도 아케이드</span>
-        <h2>Orbit Hop</h2>
-        <p class="deck">단 한 번의 탭으로, 다음 궤도로.</p>
-        <p class="body">행성을 도는 위성이 다음 궤도를 향해 날아갈 순간을 잡는다. 탭 한 번으로 도약하고, 정확한 안착으로 콤보를 쌓는 원터치 아케이드 게임.</p>
-        <p class="body">100단계 티어와 위성 100종, 매일 5개 미션, 20개 언어를 담았다. 기본 플레이는 오프라인으로 즐기고, 스타를 모아 나만의 위성을 고른다. 위성은 외형만 달라진다.</p>
-        <dl class="factbox">
-          <div><dt>Platform</dt><dd>Android</dd></div>
-          <div><dt>Status</dt><dd>Released</dd></div>
-          <div><dt>Genre</dt><dd>Orbital Arcade</dd></div>
-        </dl>
-        <a class="readlink" href="https://kakimind.github.io/orbit-hop-site/">계속 읽기 →</a>
-      </article>
-      <figure class="frame">
-        <div class="plate"><img src="assets/orbithop.png" width="512" height="512" alt="Orbit Hop 아이콘" loading="lazy"></div>
-        <div class="caption"><span>FIG. 06</span><span>Orbit Hop / 아이콘</span></div>
-      </figure>
+  <a class="poster" id="f06" data-cat="game" style="--spot:#e8502f" href="https://kakimind.github.io/orbit-hop-site/">
+    <div class="poster-art">
+      <span class="poster-num">№ 06</span>
+      <span class="poster-cat">게임 · 궤도 아케이드</span>
+      <img src="assets/orbithop.png" width="512" height="512" alt="Orbit Hop 아이콘" loading="lazy">
     </div>
-  </section>
+    <div class="poster-info">
+      <h2>Orbit Hop</h2>
+      <p class="poster-deck">단 한 번의 탭으로, 다음 궤도로.</p>
+      <p class="poster-desc">행성을 도는 위성이 다음 궤도로 도약하는 원터치 아케이드. 100단계 티어와 위성 100종, 매일 5개 미션, 20개 언어를 담았다. 기본 플레이는 오프라인 지원.</p>
+      <div class="poster-cta"><span>Android · Released</span><strong>계속 읽기 →</strong></div>
+    </div>
+  </a>
 
-  <section class="spread" id="f07" style="--spot:#9b6bff">
-    <span class="folio-bg right">07</span>
-    <div class="grid12">
-      <figure class="frame">
-        <div class="plate"><img src="assets/topofgravity.png" width="512" height="512" alt="Top of Gravity 아이콘" loading="lazy"></div>
-        <div class="caption"><span>FIG. 07</span><span>Top of Gravity / 아이콘</span></div>
-      </figure>
-      <article class="article">
-        <span class="kicker">게임 · 출시됨 — 매치3 퍼즐</span>
-        <h2>Top of Gravity</h2>
-        <p class="deck">중력이 등을 돌리는 탑.</p>
-        <p class="body">재료를 밀어 셋을 맞추는 익숙한 규칙에, 중력이라는 변수를 얹었다. 몇 수마다 중력이 뒤집히고 판 전체가 반대쪽으로 쏟아진다. 안정됐다 싶은 순간 다시 흔들리는 보드를 읽어내는 게 이 게임의 전부다.</p>
-        <p class="body">1000개 스테이지와 100개 층, 22개 언어. 층마다 다른 다섯 안내자가 자기 말투로 이야기를 건네고, 별가루를 모아 특수 재료를 산다. 글꼴까지 앱에 담아 네트워크가 없어도 첫 화면부터 제 모습으로 열린다. 한국어 스토어에서는 '중력의 탑'이라는 이름으로 올라가 있다.</p>
-        <dl class="factbox">
-          <div><dt>Platform</dt><dd>Android</dd></div>
-          <div><dt>Status</dt><dd>Released</dd></div>
-          <div><dt>Genre</dt><dd>Match Puzzle</dd></div>
-        </dl>
-        <a class="readlink" href="https://kakimind.github.io/tower-of-gravity/">계속 읽기 →</a>
-      </article>
+  <a class="poster" id="f05" data-cat="app" style="--spot:#d9ac52" href="https://kakimind.github.io/dear-star-my-wish/">
+    <div class="poster-art">
+      <span class="poster-num">№ 05</span>
+      <span class="poster-cat">앱 · 저널링</span>
+      <img src="assets/dearstar.png" width="1024" height="1024" alt="Dear Star, My Wish 아이콘" loading="lazy">
     </div>
-  </section>
+    <div class="poster-info">
+      <h2>Dear Star, My Wish</h2>
+      <p class="poster-deck">하루 한 줄, 별 하나가 늘어나는 조용한 습관.</p>
+      <p class="poster-desc">밤하늘을 배경으로 짧은 일기를 쓴다. 최근 며칠의 기록은 작은 별이 되어 하늘에 남는다. 꾸미지 않은 하루도 쌓이면 풍경이 된다.</p>
+      <div class="poster-cta"><span>Android · Released</span><strong>계속 읽기 →</strong></div>
+    </div>
+  </a>
 
-  <section class="spread" id="f08" style="--spot:#2f7cf6">
-    <span class="folio-bg left">08</span>
-    <div class="grid12">
-      <figure class="frame">
-        <div class="plate"><img src="assets/bubblerumble.png" width="512" height="512" alt="Bubble Rumble 캐릭터 아트" loading="lazy"></div>
-        <div class="caption"><span>FIG. 08</span><span>Bubble Rumble / 캐릭터 아트</span></div>
-      </figure>
-      <article class="article">
-        <span class="kicker">게임 · 출시됨 — 파티 아케이드</span>
-        <h2>Bubble<br>Rumble</h2>
-        <p class="deck">놓고, 피하고, 마지막까지 남는 쪽.</p>
-        <p class="body">격자 위에 버블을 놓으면 잠시 뒤 터지며 사방으로 물줄기가 뻗는다. 그 선 위의 블록은 부서지고 상대는 물방울에 갇힌다. 자기가 놓은 버블도 예외가 아니라서, 놓는 순간과 물러서는 순간을 함께 재야 한다.</p>
-        <p class="body">고유 스킬을 가진 버디 여덟에 스킨 일흔둘, 지형이 전부 다른 맵 넷. 자기장이 좁혀 오는 배틀로얄 4인과 둘이 한 편인 클래식 2vs2로 겨룬다. 온라인 대전은 중계 서버를 거치지 않고 플레이어끼리 직접 연결된다.</p>
-        <dl class="factbox">
-          <div><dt>Platform</dt><dd>Android</dd></div>
-          <div><dt>Status</dt><dd>Released</dd></div>
-          <div><dt>Genre</dt><dd>Party Arcade</dd></div>
-        </dl>
-        <a class="readlink" href="https://kakimind.github.io/bubble-rumble-site/">계속 읽기 →</a>
-      </article>
+  <a class="poster" id="f04" data-cat="app" style="--spot:#2e7d9a" href="https://kakimind.github.io/shift-calendar/">
+    <div class="poster-art">
+      <span class="poster-num">№ 04</span>
+      <span class="poster-cat">앱 · 캘린더</span>
+      <img src="assets/shiftcalendar.png" width="192" height="192" alt="동행 아이콘" loading="lazy">
     </div>
-  </section>
+    <div class="poster-info">
+      <h2>동행</h2>
+      <p class="poster-deck">서로 다른 근무표도, QR 하나면 맞춰볼 수 있게.</p>
+      <p class="poster-desc">교대 근무자 커플, 친구가 서로의 스케줄을 맞춰보는 일은 늘 번거로웠다. QR 한 번으로 두 캘린더가 겹쳐 보인다.</p>
+      <div class="poster-cta"><span>Android · Released</span><strong>계속 읽기 →</strong></div>
+    </div>
+  </a>
 
-  <section class="spread" id="f09" style="--spot:#2a7d5f">
-    <span class="folio-bg right">09</span>
-    <div class="grid12">
-      <figure class="frame">
-        <div class="plate"><img src="assets/yeonhwasa.png" width="512" height="512" alt="연화사 아이콘" loading="lazy"></div>
-        <div class="caption"><span>FIG. 09</span><span>연화사 / 아이콘</span></div>
-      </figure>
-      <article class="article">
-        <span class="kicker">앱 · 출시됨 — 명상 · 참선</span>
-        <h2>연화사</h2>
-        <p class="deck">문턱 없는 법당. 들어가면 늘 열려 있습니다.</p>
-        <p class="body">절에 가고 싶은 마음은 대개 절에 갈 수 없는 시각에 찾아온다. 앱을 열면 3D로 지은 법당 안이고, 바닥을 누르면 그쪽으로 걸어가고, 방석에 앉으면 절을 시작한다. 삼배와 108배, 숨을 따라 커졌다 작아지는 원을 보며 하는 명상 3·5·10분. 법당은 정적당·백련당·새벽당 세 곳이다.</p>
-        <p class="body">향로 앞으로 걸어가 향을 피우고, 소원 한 줄을 적어 연등을 단다. 법당 안의 빛은 한국 시각을 따라 바뀌고 창밖에는 철 따라 벚꽃과 눈이 날린다. 계정은 없다. 참배 기록은 기기에만 남고, 서버는 지금 들어와 있는 사람들과 함께 걸린 연등만 맡는다.</p>
-        <dl class="factbox">
-          <div><dt>Platform</dt><dd>Android</dd></div>
-          <div><dt>Status</dt><dd>Released</dd></div>
-          <div><dt>Genre</dt><dd>Meditation</dd></div>
-        </dl>
-        <a class="readlink" href="https://kakimind.github.io/yeonhwasa/">계속 읽기 →</a>
-      </article>
+  <a class="poster" id="f03" data-cat="app" style="--spot:#ff7a3d" href="https://kakimind.github.io/bulssi-homepage/">
+    <div class="poster-art">
+      <span class="poster-num">№ 03</span>
+      <span class="poster-cat">앱 · 습관 트래커</span>
+      <img src="assets/bulssi.png" width="1024" height="1024" alt="불씨 아이콘" loading="lazy">
     </div>
-  </section>
+    <div class="poster-info">
+      <h2>불씨</h2>
+      <p class="poster-deck">계정도, 서버도 없이, 기록은 내 손안에만.</p>
+      <p class="poster-desc">습관을 유지하는 건 알림이 아니라 꾸준함이라고 믿는다. 기기 밖으로 데이터가 한 바이트도 나가지 않는 조용한 트래커.</p>
+      <div class="poster-cta"><span>Android · Released</span><strong>계속 읽기 →</strong></div>
+    </div>
+  </a>
 
-  <section class="spread" id="f10" style="--spot:#8a2846">
-    <span class="folio-bg left">10</span>
-    <div class="grid12">
-      <article class="article">
-        <span class="kicker">앱 · 출시됨 — 타로 · 대화</span>
-        <h2>LUNARCANA</h2>
-        <p class="deck">정답 대신, 이미 알고 있는 것을 비춰준다.</p>
-        <p class="body">한복과 단청, 우리 산수의 빛깔로 메이저 22장과 마이너 56장을 모두 새로 그린 78장짜리 덱이다. 다른 타로 앱에서 보던 그 그림이 아니다. 카드 이름은 그림에 박아 넣지 않고 앱이 18개 언어로 직접 얹는다.</p>
-        <p class="body">리딩은 한 장씩 간다. 스프레드를 펼쳐놓고 설명을 쏟아내는 대신, 뒤집은 그 카드만 읽어주고 되물을 시간을 준다. 하루를 묻는 1장, 흐름을 보는 3장, 상황과 장애물까지 짚는 켈틱크로스 10장 — 마지막엔 전체를 하나로 묶어 읽어준다. 계정은 없고, 지난 리딩은 기기에만 남는다.</p>
-        <dl class="factbox">
-          <div><dt>Platform</dt><dd>Android</dd></div>
-          <div><dt>Status</dt><dd>Released</dd></div>
-          <div><dt>Genre</dt><dd>Tarot</dd></div>
-        </dl>
-        <a class="readlink" href="https://kakimind.github.io/lunarcana/">계속 읽기 →</a>
-      </article>
-      <figure class="frame">
-        <div class="plate"><img src="assets/lunarcana.png" width="512" height="512" alt="LUNARCANA 아이콘" loading="lazy"></div>
-        <div class="caption"><span>FIG. 10</span><span>LUNARCANA / 아이콘</span></div>
-      </figure>
+  <a class="poster" id="f02" data-cat="app" style="--spot:#c1694f" href="https://kakimind.github.io/box-find-web/">
+    <div class="poster-art">
+      <span class="poster-num">№ 02</span>
+      <span class="poster-cat">앱 · 정리 도구</span>
+      <img src="assets/boxfind.png" width="1024" height="1024" alt="어디뒀지? 아이콘" loading="lazy">
     </div>
-  </section>
+    <div class="poster-info">
+      <h2>어디뒀지?</h2>
+      <p class="poster-deck">찾는 시간보다 정리하는 시간이 짧게.</p>
+      <p class="poster-desc">박스에 번호를 붙이고, 사진과 이름으로 물건을 찾는다. 이사와 창고 정리를 숱하게 겪고 나서 만든 가장 사적인 도구.</p>
+      <div class="poster-cta"><span>Android / Web · Released</span><strong>계속 읽기 →</strong></div>
+    </div>
+  </a>
 
-  <footer class="colophon">
-    <span class="masthead-font">Kakimind</span>
-    <div class="meta">
-      Published by kakimind — Seoul<br>
-      Contact: <a href="mailto:kakimind@gmail.com">kakimind@gmail.com</a> · <a href="https://github.com/kakimind">GitHub</a><br>
-      © 2026. All rights reserved.
+  <a class="poster" id="f01" data-cat="game" style="--spot:#a855c9" href="https://kakimind.github.io/pompomville/">
+    <div class="poster-art">
+      <span class="poster-num">№ 01</span>
+      <span class="poster-cat">게임 · 퍼즐 게임</span>
+      <img src="assets/pompomville.png" width="192" height="192" alt="PomPom Ville 아이콘" loading="lazy">
     </div>
+    <div class="poster-info">
+      <h2>PomPom Ville</h2>
+      <p class="poster-deck">동화 같은 마을을 여행하는 버블 팝 매치 퍼즐 게임.</p>
+      <p class="poster-desc">100개 챕터, 1000개 스테이지로 이어지는 마을 여행. 복잡한 규칙 없이, 그냥 톡톡 터뜨리는 재미에 집중했다.</p>
+      <div class="poster-cta"><span>Android · Released</span><strong>계속 읽기 →</strong></div>
+    </div>
+  </a>
+
+  <footer class="outro-wall">
+    <div>
+      <span class="intro-tag">COLOPHON</span>
+      <h2>Kakimind<br>Seoul, 2026</h2>
+      <p>혼자서 기획하고 그리고 만드는 안드로이드 인디 스튜디오. 새로운 앱과 게임이 출시될 때마다 이 전시 벽면에 한 점씩 추가됩니다.</p>
+    </div>
+    <div class="outro-links">
+      <a href="mailto:kakimind@gmail.com">kakimind@gmail.com ↗</a>
+      <a href="https://github.com/kakimind" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://www.youtube.com/channel/UCDicnirkQDhzq6Tlc77qODw" target="_blank" rel="noopener">YouTube ↗</a>
+    </div>
+    <div class="outro-copy">Published by kakimind — Seoul · © 2026</div>
   </footer>
+</main>
+
+<div class="bottom-rail">
+  <span id="railStatus">10 WORKS · WHEEL OR ARROW KEYS</span>
+  <div class="progress-bar"><div class="progress-fill" id="pFill"></div></div>
+  <div class="nav-arrows">
+    <button id="prevBtn" type="button" aria-label="이전 작품">←</button>
+    <button id="nextBtn" type="button" aria-label="다음 작품">→</button>
+  </div>
 </div>
 
 <script data-goatcounter="https://kakimind.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>
 (function () {
-  var spreads = Array.prototype.slice.call(document.querySelectorAll('.spread'));
-  if ('IntersectionObserver' in window) {
-    var obs = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) e.target.classList.add('in-view');
-      });
-    }, { threshold: 0.2 });
-    spreads.forEach(function (s) { obs.observe(s); });
-  } else {
-    spreads.forEach(function (s) { s.classList.add('in-view'); });
+  var track = document.getElementById('track');
+  var pFill = document.getElementById('pFill');
+  var railStatus = document.getElementById('railStatus');
+  var posters = Array.prototype.slice.call(document.querySelectorAll('.poster'));
+  var filterBtns = Array.prototype.slice.call(document.querySelectorAll('.rbtn'));
+
+  function updateProgress() {
+    var max = track.scrollWidth - track.clientWidth;
+    var pct = max > 0 ? Math.max(8, (track.scrollLeft / max) * 100) : 100;
+    pFill.style.width = pct + '%';
   }
+
+  // Smooth horizontal wheel walk on desktop
+  window.addEventListener('wheel', function (e) {
+    if (window.innerWidth > 760 && Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+      e.preventDefault();
+      track.scrollLeft += e.deltaY * 1.35;
+    }
+  }, { passive: false });
+
+  // Keyboard arrow navigation
+  window.addEventListener('keydown', function (e) {
+    if (window.innerWidth <= 760) return;
+    if (e.key === 'ArrowRight') {
+      track.scrollBy({ left: 400, behavior: 'smooth' });
+    } else if (e.key === 'ArrowLeft') {
+      track.scrollBy({ left: -400, behavior: 'smooth' });
+    }
+  });
+
+  track.addEventListener('scroll', updateProgress);
+  window.addEventListener('resize', updateProgress);
+
+  document.getElementById('prevBtn').addEventListener('click', function () {
+    track.scrollBy({ left: -400, behavior: 'smooth' });
+  });
+  document.getElementById('nextBtn').addEventListener('click', function () {
+    track.scrollBy({ left: 400, behavior: 'smooth' });
+  });
+  document.getElementById('brandHome').addEventListener('click', function (e) {
+    if (window.innerWidth > 760) {
+      e.preventDefault();
+      track.scrollTo({ left: 0, behavior: 'smooth' });
+    }
+  });
+
+  // Category filter
+  filterBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      filterBtns.forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      var f = btn.dataset.filter;
+      var shown = 0;
+      posters.forEach(function (p) {
+        var hide = f !== 'all' && p.dataset.cat !== f;
+        p.classList.toggle('hidden', hide);
+        if (!hide) shown++;
+      });
+      railStatus.textContent = shown + ' WORKS · WHEEL OR ARROW KEYS';
+      track.scrollTo({ left: 0, behavior: 'smooth' });
+      setTimeout(updateProgress, 60);
+    });
+  });
+
+  // Theme toggle (respects system preference initially, persists in localStorage)
+  var themeBtn = document.getElementById('themeBtn');
+  var root = document.documentElement;
+  function isDark() {
+    var t = root.getAttribute('data-theme');
+    if (t) return t === 'dark';
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+  function syncThemeLabel() {
+    themeBtn.textContent = isDark() ? 'LIGHT' : 'DARK';
+  }
+  try {
+    var saved = localStorage.getItem('km-theme');
+    if (saved === 'dark' || saved === 'light') root.setAttribute('data-theme', saved);
+  } catch (e) {}
+  syncThemeLabel();
+  themeBtn.addEventListener('click', function () {
+    var next = isDark() ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('km-theme', next); } catch (e) {}
+    syncThemeLabel();
+  });
+
+  updateProgress();
 })();
 
 (function () {
@@ -715,13 +759,13 @@
   var pad = function (n) { return (n < 10 ? '0' : '') + n; };
   var now = new Date();
   var today = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate());
-  [['v-today', '?start=' + today], ['v-month', '?start=' + today.slice(0, 7) + '-01'], ['v-total', '']]
+  [['v-today', 'vm-today', '?start=' + today], ['v-month', 'vm-month', '?start=' + today.slice(0, 7) + '-01'], ['v-total', 'vm-total', '']]
     .forEach(function (p) {
-      fetch(url + p[1]).then(function (r) { return r.json(); }).then(function (j) {
-        // The API formats with the site's thousands separator; reformat for ko-KR.
-        document.getElementById(p[0]).textContent =
-          Number(String(j.count).replace(/\D/g, '')).toLocaleString('ko-KR');
-      }).catch(function () {});  // leaves the em dash placeholder
+      fetch(url + p[2]).then(function (r) { return r.json(); }).then(function (j) {
+        var val = Number(String(j.count).replace(/\D/g, '')).toLocaleString('ko-KR');
+        document.getElementById(p[0]).textContent = val;
+        document.getElementById(p[1]).textContent = val;
+      }).catch(function () {});
     });
 })();
 </script>
