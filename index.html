@@ -28,17 +28,6 @@
     --spot: #a82b52;
     --orange: #e05a2b;
   }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --chassis: #151413;
-      --panel: #1e1d1b;
-      --well: #100f0e;
-      --ink: #f2ece2;
-      --ink-2: #b5aea2;
-      --ink-3: #7d776d;
-      --line: rgba(242, 236, 226, 0.13);
-    }
-  }
   :root[data-theme="dark"] {
     --chassis: #151413;
     --panel: #1e1d1b;
@@ -620,11 +609,8 @@ document.querySelectorAll('.seg-switch button').forEach(b => b.onclick = () => {
 
 const modeBtn = document.getElementById('modeBtn');
 const root = document.documentElement;
-function isDark() {
-  const t = root.getAttribute('data-theme');
-  if (t) return t === 'dark';
-  return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-}
+// Cream is the default even on a dark system; dark is a deliberate choice.
+function isDark() { return root.getAttribute('data-theme') === 'dark'; }
 function syncModeLabel() {
   modeBtn.textContent = isDark() ? 'CREAM' : 'DARK';
 }
