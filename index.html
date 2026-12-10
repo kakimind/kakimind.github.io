@@ -593,7 +593,6 @@ function render() {
         <div><strong>${a.title}</strong><small>${a.genre}</small></div>
       </div>
     `;
-    k.onmouseenter = () => select(a);
     k.onclick = () => {
       select(a);
       // One column: the readout sits above the keys, so a tap would otherwise
