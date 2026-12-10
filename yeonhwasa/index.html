@@ -898,7 +898,10 @@
   function openLb(idx) {
     cur = (idx + cards.length) % cards.length;
     var img = cards[cur].querySelector('img');
-    var cap = cards[cur].querySelector('figcaption').textContent;
+    var capEl = cards[cur].querySelector('figcaption');
+    // two spans, so join them rather than letting the text run together
+    var cap = Array.prototype.map.call(capEl.children, function (n) { return n.textContent; })
+      .join(' · ') || capEl.textContent;
     lbImg.src = img.src;
     lbImg.alt = img.alt;
     lbCap.textContent = cap;
